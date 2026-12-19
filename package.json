@@ -1,0 +1,16 @@
+{
+  "name": "netrona-verify",
+  "private": true,
+  "type": "module",
+  "description": "Read-only checks of the Netrona deployment on Robinhood Chain",
+  "scripts": {
+    "verify": "tsx src/verify.ts"
+  },
+  "dependencies": {
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
