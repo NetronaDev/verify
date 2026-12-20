@@ -1,0 +1,48 @@
+Netrona deployment check, 2026-12-20 04:47 UTC
+
+Netrona deployment check · chain 4663 · block 142385539 · 2026-12-20T04:47:24.779Z
+ok    chain id is 4663
+ok    router has code at 0xA3b33Ce03A2A1c06FCf3D008C6f2893Beeb35A03
+ok    uniswapV3Adapter has code at 0x902b1702b9DfB22D4F12c7248Dde1C3039F3F955
+ok    uniswapV4Adapter has code at 0xa889c07832E52F64Afa6C9f5d45dA14cFC0D9A42
+ok    erc4626Adapter has code at 0xe23B3EaD8d652be0954C7A32a1caAcEC1cb6c23e
+ok    morphoBlueAdapter has code at 0xfd6ea91019c7c8e36694d018FBD78cD00af9b371
+ok    registry has code at 0x2FE0bEE0A2e32350a04FecB61Ba5FedAd625d633
+ok    automation has code at 0x16b3CeD62C79CFb1AB8C231e8A246f15028944AE
+ok    router source is an exact match on Sourcify
+ok    uniswapV3Adapter source is an exact match on Sourcify
+ok    uniswapV4Adapter source is an exact match on Sourcify
+ok    erc4626Adapter source is an exact match on Sourcify
+ok    morphoBlueAdapter source is an exact match on Sourcify
+ok    registry source is an exact match on Sourcify
+ok    automation source is an exact match on Sourcify
+ok    router fee is 10 bps
+ok    router fee ceiling is 50 bps
+ok    router allows at most 8 steps
+ok    router wraps through the official WETH
+ok    uniswapV3Adapter is allowlisted on the router
+ok    uniswapV3Adapter answers only to the router
+ok    uniswapV4Adapter is allowlisted on the router
+ok    uniswapV4Adapter answers only to the router
+ok    erc4626Adapter is allowlisted on the router
+ok    erc4626Adapter answers only to the router
+ok    morphoBlueAdapter is allowlisted on the router
+ok    morphoBlueAdapter answers only to the router
+ok    automation runs plans through the router
+ok    Uniswap V3 adapter uses the official SwapRouter02
+ok    Uniswap V3 adapter uses the official factory
+ok    Uniswap V4 adapter uses the official PoolManager
+ok    Uniswap V4 adapter uses the official WETH
+ok    Morpho Blue adapter uses the official Morpho Blue
+ok    router holds no ETH
+ok    router holds no WETH
+ok    uniswapV3Adapter holds no WETH
+ok    uniswapV4Adapter holds no WETH
+ok    erc4626Adapter holds no WETH
+ok    morphoBlueAdapter holds no WETH
+ok    router holds no USDG
+ok    uniswapV3Adapter holds no USDG
+ok    uniswapV4Adapter holds no USDG
+ok    erc4626Adapter holds no USDG
+ok    morphoBlueAdapter holds no USDG
+44 passed, 0 failed
