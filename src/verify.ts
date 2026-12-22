@@ -14,11 +14,13 @@ const UNI_V3_FACTORY = getAddress("0x1f7d7550b1b028f7571e69a784071f0205fd2efa");
 const UNI_V3_SWAP_ROUTER02 = getAddress("0xcaf681a66d020601342297493863e78c959e5cb2");
 const UNI_V4_POOL_MANAGER = getAddress("0x8366a39CC670B4001A1121B8F6A443A643e40951");
 const MORPHO_BLUE = getAddress("0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010");
+const NTR = getAddress("0x50A35D87Ab0f24482eE0A09A9eC95896AAD9FD58");
 
 // Published parameters.
 const FEE_BPS = 10;
 const MAX_FEE_BPS = 50;
 const MAX_STEPS = 8;
+const UNLOCK_NOTICE_S = 7 * 86_400;
 
 const d = {
   router: getAddress(deployment.router),
@@ -28,6 +30,9 @@ const d = {
   morphoBlueAdapter: getAddress(deployment.morphoBlueAdapter),
   registry: getAddress(deployment.registry),
   automation: getAddress(deployment.automation),
+  ntrLock: getAddress(deployment.ntrLock),
+  workflowPay: getAddress(deployment.workflowPay),
+  feeBurner: getAddress(deployment.feeBurner),
 };
 const adapters = [d.uniswapV3Adapter, d.uniswapV4Adapter, d.erc4626Adapter, d.morphoBlueAdapter];
 
@@ -43,6 +48,10 @@ const abi = parseAbi([
   "function poolManager() view returns (address)",
   "function morpho() view returns (address)",
   "function balanceOf(address) view returns (uint256)",
+  "function ntr() view returns (address)",
+  "function registry() view returns (address)",
+  "function NOTICE() view returns (uint256)",
+  "function totalOwed() view returns (uint256)",
 ]);
 
 const client = createPublicClient({ transport: http(RPC_URL, { retryCount: 3 }) });
@@ -103,6 +112,17 @@ await check("Uniswap V3 adapter uses the official factory", async () => eq(await
 await check("Uniswap V4 adapter uses the official PoolManager", async () => eq(await read<string>(d.uniswapV4Adapter, "poolManager"), UNI_V4_POOL_MANAGER));
 await check("Uniswap V4 adapter uses the official WETH", async () => eq(await read<string>(d.uniswapV4Adapter, "weth"), WETH));
 await check("Morpho Blue adapter uses the official Morpho Blue", async () => eq(await read<string>(d.morphoBlueAdapter, "morpho"), MORPHO_BLUE));
+
+for (const name of ["ntrLock", "workflowPay", "feeBurner"] as const) {
+  await check(`${name} is wired to the NTR token`, async () => eq(await read<string>(d[name], "ntr"), NTR));
+}
+await check("workflowPay reads authors from the registry", async () => eq(await read<string>(d.workflowPay, "registry"), d.registry));
+await check("feeBurner buys through the router", async () => eq(await read<string>(d.feeBurner, "router"), d.router));
+await check("ntrLock keeps a 7 day unlock notice", async () => (await read<bigint>(d.ntrLock, "NOTICE")) === BigInt(UNLOCK_NOTICE_S));
+await check("ntrLock holds at least the NTR it owes", async () => {
+  const [held, owed] = await Promise.all([read<bigint>(NTR, "balanceOf", [d.ntrLock]), read<bigint>(d.ntrLock, "totalOwed")]);
+  return held >= owed ? true : `holds ${held}, owes ${owed}`;
+});
 
 // The router keeps nothing between transactions.
 await check("router holds no ETH", async () => (await client.getBalance({ address: d.router })) === 0n);

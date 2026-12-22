@@ -26,6 +26,8 @@ Set `RPC_URL` to use another Robinhood Chain endpoint. The addresses come from
 - Each adapter is wired to the official protocol contract: Uniswap V3 SwapRouter02 and factory, the Uniswap V4
   PoolManager, Morpho Blue, and the official WETH.
 - The router and the adapters hold no ETH, WETH or USDG between transactions.
+- The lock, payment and burn contracts are wired to the NTR token, the lock keeps a 7 day notice, and it holds at least
+  the NTR it owes.
 
 ## Reports
 
